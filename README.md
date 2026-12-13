@@ -5,254 +5,100 @@
 - [Statera Library Portal](https://statera-library.github.io/)
 <!-- PAI-SG-LINKS:END -->
 
+# Outdoor Autonomous Vehicle
+
+## About This Volume
+
+**Outdoor Autonomous Vehicle** examines the system engineering of autonomous machines operating beyond structured indoor facilities, where environmental uncertainty, changing terrain, exposure to weather, long operating distances, and interactions with people and conventional vehicles place demanding requirements on electrical, electronic, sensing, communication, and control architectures. This volume connects precise satellite navigation, drive-by-wire actuation, safety engineering, fleet operations, inspection and patrol missions, heavy industrial mobility, agricultural automation, port logistics, and smart-city integration. The ten chapters treat outdoor autonomy as a coordinated physical system rather than a standalone driving algorithm. A successful platform must combine dependable power, sensing, motion control, computing, communications, operational supervision, and evidence-based safety validation.
+
+**Chapter 01 — GNSS RTK** introduces Global Navigation Satellite Systems and Real-Time Kinematic positioning as essential technologies for outdoor vehicle localization. The discussion covers satellite measurements, correction data, base and rover configurations, coordinate systems, antenna placement, multipath, atmospheric effects, and degradation near buildings, trees, or other obstructions. It examines why nominal positioning precision must be distinguished from actual availability, integrity, and accuracy in a specific deployment. RTK measurements are most useful when integrated with an inertial measurement unit, wheel odometry, LiDAR, cameras, or other positioning sources. The chapter emphasizes timestamp consistency, calibration of lever-arm offsets, uncertainty estimation, loss-of-correction behavior, and safe navigation when satellite visibility becomes inadequate.
+
+**Chapter 02 — Drive by Wire** explores electronic actuation of propulsion, steering, and braking for autonomous ground vehicles. It considers motor controllers, steering actuators, braking interfaces, electronic control units, position and torque feedback, command arbitration, communication buses, and the separation of high-level driving decisions from low-level deterministic control. Architecture choices should account for latency, electrical transients, actuator limits, loss of command, independent protective functions, and monitored fallback behavior. The chapter also examines integration with CAN-based interfaces and the verification of command direction, scaling, physical travel limits, and fault-response timing. A drive-by-wire interface cannot be considered safe solely because it responds correctly to commands during normal operation; its failures and recovery modes must be evaluated under realistic vehicle conditions.
+
+**Chapter 03 — Safety Architecture** examines the protective framework required when outdoor autonomous systems operate around people, road users, machinery, and unpredictable obstacles. It introduces hazard identification, operational design domains, risk assessment, emergency stops, safe stopping, collision avoidance boundaries, supervisory controllers, and independent hardware protection where appropriate. The discussion distinguishes perception-based obstacle detection from safety-rated protective functions and considers failure scenarios such as sensor obstruction, degraded localization, actuator faults, communication loss, and abnormal battery or power states. Safety requirements depend on vehicle category, operating site, intended use, and applicable regulations or technical standards. Safety verification therefore requires documented requirements, quantitative stopping-distance analysis, fault testing, validation records, and clearly defined responsibility for each protective action.
+
+**Chapter 04 — Fleet Management** extends outdoor autonomy from an individual vehicle to coordinated groups of robots operating over large sites. It examines task allocation, mission scheduling, map distribution, geofencing, traffic constraints, route authorization, battery and charging coordination, maintenance status, and operational dashboards. The communication architecture may involve onboard control, local infrastructure, and remote fleet services, but critical real-time and protective responses should not depend on an unreliable external link. The chapter considers stale telemetry, intermittent cellular coverage, network handovers, event logging, cybersecurity, remote intervention, and recovery after disconnection. Fleet intelligence becomes useful when operational decisions are separated from immediate motion control, and when data contracts, vehicle identity, and mission state remain consistent across distributed components.
+
+**Chapter 05 — Inspection Vehicle** addresses autonomous platforms that carry sensors to inspect infrastructure, roads, utilities, facilities, and other assets over extended routes. The chapter explores the integration of cameras, thermal imagers, LiDAR, GNSS, measurement instruments, edge AI computing, local storage, and communication equipment. Inspection tasks introduce additional constraints beyond basic mobility, including sensor mounting geometry, calibration, field-of-view coverage, data quality, vibration isolation, measurement repeatability, and traceable geolocation of findings. Some applications require high-throughput sensor capture or special-purpose instruments, creating substantial power, bandwidth, time-synchronization, and storage demands. Design evaluation should include coverage, anomaly detection quality, localization uncertainty, operating duration, and the handling of incomplete or unreliable measurements rather than relying on attractive demonstrations alone.
+
+**Chapter 06 — Patrol Vehicle** studies outdoor autonomous vehicles intended for security, safety observation, and routine monitoring of facilities or public-facing environments. It examines long-duration operation, night and low-light sensing, event recognition, camera placement, microphones, thermal imaging, communication links, and rapid delivery of relevant alerts. Patrol applications may need to detect environmental hazards or unusual activity while preserving privacy and complying with local laws. The electrical architecture must support sustained sensor and compute workloads while protecting essential drive and safety functions from noncritical processing failures. The chapter also considers operator escalation, remotely supervised autonomy, cybersecurity, false alarms, route coverage, weather exposure, and the operational difference between detecting a potential event and making a verified safety determination.
+
+**Chapter 07 — Mining AMR** focuses on robotic mobility in demanding industrial and extractive environments, where dust, vibration, uneven ground, steep grades, heavy payloads, and limited communication coverage can influence every engineering decision. Topics include traction and braking capacity, ruggedized power distribution, ingress protection, thermal control, perception under poor visibility, localization in satellite-denied areas, and vehicle interaction with larger equipment. The chapter examines deployment boundaries, maintenance access, service logistics, and fault containment for remotely operated or autonomous platforms. Mining applications may require additional industry-specific assessments and approvals. Robust mechanical and electrical design, verified sensing performance, and measured operational availability are essential before considering an autonomous vehicle ready for sustained site operations.
+
+**Chapter 08 — Agriculture AMR** considers autonomous vehicles used for crop monitoring, field transport, spraying, inspection, and agricultural logistics. Variable terrain, mud, water, vegetation, seasonal lighting, slopes, and long travel distances affect drivetrain selection, wheel or track configuration, suspension, sealing, navigation, energy capacity, and perception. The chapter examines power and communication integration for agricultural implements, cameras or other crop sensors, positioning systems, and task-specific actuators. It also considers payload variability, field boundaries, remote supervision, chemical-handling requirements where relevant, and the risk of human or animal encounters. Design choices should be supported by measured traction, endurance, maneuverability, weather tolerance, and task effectiveness in representative field conditions.
+
+**Chapter 09 — Port AMR** examines autonomous mobility within container terminals, logistics yards, warehouses connected to outdoor routes, and other port facilities. These environments feature mixed traffic, large moving equipment, container occlusion, metallic structures, high electromagnetic activity, and sometimes difficult GNSS conditions. Architectural questions include localization redundancy, trajectory control, safe interaction with human-driven vehicles, robust communication, battery or charging strategies, route authorization, and integration with terminal management systems. Port vehicles may be required to move loads, conduct inspections, or patrol restricted areas, with very different propulsion, sensing, and safety requirements. The chapter emphasizes fleet coordination, operational boundaries, cybersecurity, and measurable system-level reliability under realistic site conditions.
+
+**Chapter 10 — Smart City Integration** expands the system boundary to outdoor autonomous vehicles interacting with municipal infrastructure, facility management systems, connected transportation services, and public-safety workflows. It considers interoperability, geospatial information, secure APIs, telemetry, incident reporting, edge and cloud data processing, and rules for sharing information among organizations. Urban deployments may introduce pedestrians, bicycles, access restrictions, changing road conditions, privacy requirements, and jurisdiction-specific regulations. The chapter examines how vehicle-level autonomy connects to remote supervision without transferring essential safety responsibilities to infrastructure that may be unavailable. Smart-city integration should be evaluated against concrete service requirements, public accountability, cybersecurity controls, and evidence that the selected operating domain is appropriately managed.
+
+The chapters collectively show how outdoor autonomy emerges from carefully engineered interfaces between the vehicle and its environment. Platform requirements should begin with the actual mission: speed, payload, operating hours, terrain, gradeability, weather conditions, detection range, positioning availability, communications coverage, and expected human interactions. Those requirements can then be translated into drivetrain capabilities, electrical power budgets, sensor geometry, edge-compute allocation, network topology, environmental protection, and test plans. Particular attention is needed when powerful onboard AI accelerators share a battery with traction and braking systems, or when high-bandwidth perception pipelines compete with real-time navigation and operational telemetry. Workload partitioning, deterministic protection, thermal management, and fault isolation remain fundamental regardless of the specific machine-learning model deployed.
+
+Within the **Statera Library** and the **Physical AI Spider Grid (PAI-SG)**, the volume provides an architectural foundation for outdoor Physical AI deployments. **Edge AI** supports onboard perception, localization, planning, and physical action near the real environment. **On-Premise AI** can support simulation, model evaluation, site-specific fleet coordination, engineering records, and validation. **Cloud AI** can support distributed analytics, long-term data management, and learning across locations where connectivity and governance permit. These layers should be connected through documented interfaces, secure communication, reliable timestamps, and clearly assigned operational authority. This manuscript outlines engineering concepts and application domains; it does not claim that a particular design has completed regulatory approval, certified safety assessment, field qualification, or performance verification.
+
+---
+
+## Chapter Directory
+
+- [Chapter 01 — GNSS and RTK](Chapter_01_GNSS_RTK/)
+- [Chapter 02 — Drive by Wire](Chapter_02_Drive_By_Wire/)
+- [Chapter 03 — Safety Architecture](Chapter_03_Safety_Architecture/)
+- [Chapter 04 — Fleet Management](Chapter_04_Fleet_Management/)
+- [Chapter 05 — Inspection Vehicle](Chapter_05_Inspection_Vehicle/)
+- [Chapter 06 — Patrol Vehicle](Chapter_06_Patrol_Vehicle/)
+- [Chapter 07 — Mining AMR](Chapter_07_Mining_AMR/)
+- [Chapter 08 — Agriculture AMR](Chapter_08_Agriculture_AMR/)
+- [Chapter 09 — Port AMR](Chapter_09_Port_AMR/)
+- [Chapter 10 — Smart City Integration](Chapter_10_Smart_City_Integration/)
+
+---
+
 # Statera Working Group — Physical AI Knowledge Initiative
-
-
 
 ## About This Working Group
 
-The Statera Working Group is an open technical knowledge initiative dedicated to building a systematic body of knowledge around **Physical AI, autonomous robotics, embodied intelligence, robot software, AI infrastructure, and intelligent mobility systems**.
+The **Statera Working Group** is an open technical knowledge initiative dedicated to developing systematic knowledge around **Physical AI, autonomous robotics, embodied intelligence, robot software, AI infrastructure, and intelligent mobility systems**.
 
-The repositories maintained under this organization are primarily structured as technical manuscripts, reference architectures, engineering studies, and conceptual books intended to explore the technologies required for the next generation of Physical AI systems.
-
-This initiative is led by **Richard Minsoo Go, Head of AI at Hills Robotics**, with a particular focus on connecting artificial intelligence research with deployable physical systems.
-
-Our objective extends beyond conventional robotics. We are exploring architectures in which robots become intelligent physical agents connected through Edge AI, On-Premise AI, foundation models, world models, simulation environments, data infrastructure, fleet intelligence, and enterprise systems.
+Its repositories present technical manuscripts, reference architectures, and engineering studies connecting foundational research with practical development. Coordinated by **Richard Minsoo Go**, the initiative supports technical education, reproducible experimentation, and interdisciplinary collaboration.
 
 ---
 
-## Hills Robotics
-
-**Hills Robotics** is a robotics technology company based in the Pangyo technology ecosystem in South Korea.
-
-The company originated from autonomous indoor mobile robotics and has developed technologies for autonomous navigation, intelligent mobile robots, robot management systems, and multi-robot operation.
-
-Our current technology roadmap extends significantly beyond conventional indoor AMRs.
-
-We are developing **high-performance autonomous robotic platforms capable of operating in outdoor and complex real-world environments**, where perception, localization, planning, control, multi-sensor fusion, real-time AI inference, safety, and fleet intelligence must operate as an integrated system.
-
-Hills Robotics is a startup with a compact engineering organization. Rather than attempting to compete through manufacturing scale alone, our strategy is to build highly integrated Physical AI architectures capable of connecting robotics, artificial intelligence, data infrastructure, and real-world business operations.
-
-Official Website:
-
-https://hillslogis.com/
-
----
-
-## Physical AI Spider Grid (PASG)
+## Physical AI Spider Grid (PAI-SG)
 
 ![Physical AI Spider Grid](assets/Spider_Grid.png)
 
-The **Physical AI Spider Grid (PASG)** represents our architectural vision for connecting autonomous machines, Edge AI, On-Premise AI, Cloud AI, mobility platforms, and enterprise intelligence into a unified Physical AI ecosystem.
-
-The architecture is designed around three major intelligence layers.
-
-**Edge AI** provides real-time intelligence directly on autonomous machines. Perception, sensor fusion, localization, mapping, planning, control, safety, and real-time inference are executed as close as possible to the physical system.
-
-**On-Premise AI** provides collective intelligence across robots and operational environments. High-performance GPU computing, data lakes, digital twins, simulation, training, fleet orchestration, robot management systems, and enterprise integration can be consolidated into what we describe as an **Intelligence Cabinet**.
-
-**Cloud AI** extends the architecture toward foundation models, global learning, cross-domain knowledge, large-scale model development, and distributed intelligence.
-
-The objective is not merely to build another generation of mobile robots.
-
-We intend to push **Edge AI and On-Premise AI toward the practical frontier of contemporary artificial intelligence**, while maintaining the deterministic control, reliability, safety, latency, and operational constraints required by real physical systems.
-
-Physical AI becomes substantially more valuable when intelligence is connected to actual business problems. Therefore, PASG is designed to connect autonomous machines with operational workflows, enterprise systems, data infrastructure, fleet management, simulation, optimization, and business decision processes.
-
-The result is an architecture in which AI does not simply analyze the physical world. It can **perceive, understand, decide, coordinate, act, learn, and continuously improve within it.**
-
----
-
-## Beyond Conventional Mobile Robots
-
-The robotic systems currently under development at Hills Robotics should not be understood simply as conventional mobility robots.
-
-Our direction includes **high-performance autonomous outdoor robotic platforms** designed for demanding real-world missions and environments.
-
-These systems combine high-performance onboard computing, multi-modal sensing, autonomous navigation, real-time perception, localization, planning, safety systems, and Edge AI. At the infrastructure level, they can be connected to an Intelligence Cabinet providing On-Premise AI, GPU computing, fleet intelligence, data management, digital twins, simulation, training, and operational orchestration.
-
-This creates a distributed intelligence architecture spanning:
-
-**Physical Robot → Edge AI → Physical AI Spider Grid → Intelligence Cabinet / On-Premise AI → Cloud AI → Enterprise & Business Systems**
-
-Some next-generation outdoor autonomous platforms and related technologies are not yet presented on the current Hills Robotics public website.
-
-For information regarding these systems, please contact us directly.
+The **Physical AI Spider Grid (PAI-SG)** connects autonomous machines with **Edge AI**, **On-Premise AI**, and **Cloud AI** in an integrated engineering and knowledge ecosystem. Edge AI supports vehicle perception, localization, real-time supervision, and physical action. On-Premise AI supports site-specific engineering development, simulation, integration, fleet coordination, and validation. Cloud AI supports shared research knowledge, distributed analytics, and lifecycle management. Outdoor autonomous vehicle engineering integrates these intelligence layers with dependable powertrains, GNSS and inertial navigation, drive-by-wire control, environmental sensing, secure networks, and independently evaluated operational safety.
 
 ---
 
 ## Global Collaboration
 
-Hills Robotics is currently participating in multiple projects in Korea and internationally.
-
-We are actively interested in building relationships with organizations that can complement our technology with **global sales networks, distribution channels, system integration capabilities, manufacturing ecosystems, AI infrastructure, robotics technologies, research capabilities, or strategic investment.**
-
-Several technology and business collaborations are already underway. Some partners, projects, system architectures, and commercial programs cannot be publicly disclosed because they are subject to confidentiality and business agreements.
-
-We believe that the emerging Physical AI ecosystem cannot be built by a single company.
-
-It requires a global network connecting robotics companies, AI researchers, semiconductor and computing companies, sensor manufacturers, software developers, universities, system integrators, industrial customers, investors, and global distribution partners.
-
-We have now begun our serious exploration of the **Physical AI frontier**, and we welcome connections with people and organizations who want to build this ecosystem together.
+The Statera Working Group welcomes researchers, autonomous vehicle engineers, robotics architects, sensing specialists, universities, and organizations interested in technical knowledge exchange and collaborative research on dependable Physical AI systems.
 
 ---
 
 ## Research, Contribution, and Donation
 
-The repositories of the Statera Working Group are intended to contribute to the broader technical discussion around Physical AI.
-
-Researchers, engineers, developers, companies, universities, and independent contributors interested in these subjects are welcome to connect with us.
-
-If you would like to collaborate on Physical AI or autonomous robotics, participate in research or technology development, discuss international business cooperation, propose technology or platform integration, contribute technical knowledge, or support this GitHub knowledge initiative through sponsorship or donation, please contact us.
+These repositories support technical education, research experimentation, and interdisciplinary collaboration. Research partnerships, technical contributions, sponsorship, and donations supporting the initiative are welcome.
 
 ---
 
 ## Contact
 
 **Richard Minsoo Go**  
-Head of AI, Hills Robotics  
 Statera Working Group
 
 **Personal / Research Contact:**  
-gominsoo888@gmail.com
+[gominsoo888@gmail.com](mailto:gominsoo888@gmail.com)
 
-**Hills Robotics / Business Contact:**  
-minsoo.go@hillslogis.com
+**Professional / Business Contact (Hills Robotics):**  
+[minsoo.go@hillslogis.com](mailto:minsoo.go@hillslogis.com)
 
-**Hills Robotics:**  
-https://hillslogis.com/
-
-For inquiries regarding **next-generation outdoor autonomous robotic platforms, Physical AI Spider Grid, Intelligence Cabinet, Edge AI, or On-Premise AI architectures** that are not yet publicly presented on the company website, please contact us directly.
+**LinkedIn:**  
+[Richard Minsoo Go](https://www.linkedin.com/in/ACoAAE9zpOEBysVwMVitPiTSBZFTYakIHHJ9yEo)
 
 ---
 
-**Physical AI Spider Grid (PASG)**  
-*Connecting Physical Intelligence — From Edge to Collective Intelligence — For a Smarter Real World*
-
-**Many Robots · One Intelligence · A Smarter Tomorrow**
-
----
-
-# Statera Working Group — Physical AI 지식 프로젝트
-
-
-
-## 워킹 그룹 소개
-
-Statera Working Group은 **피지컬 AI(Physical AI), 자율주행 로보틱스(Autonomous Robotics), 체화 지능(Embodied Intelligence), 로봇 소프트웨어(Robot Software), AI 인프라(AI Infrastructure), 지능형 모빌리티(Intelligent Mobility)**에 관한 체계적인 기술 지식 체계를 구축하기 위한 오픈 기술 지식 프로젝트입니다.
-
-이 GitHub Organization의 저장소들은 차세대 Physical AI 시스템에 필요한 기술을 연구하고 정리하기 위한 기술 원고, 참조 아키텍처(Reference Architecture), 엔지니어링 연구 및 개념서 형태로 구성되고 있습니다.
-
-이 프로젝트는 **Hills Robotics의 Head of AI인 Richard Minsoo Go**가 주도하고 있으며, 인공지능 연구를 실제 물리 시스템에 적용 가능한 기술 구조로 연결하는 것을 중요한 목표로 하고 있습니다.
-
-우리가 연구하는 대상은 기존 로봇 기술에 한정되지 않습니다. 로봇이 엣지 AI(Edge AI), 온프레미스 AI(On-Premise AI), 파운데이션 모델(Foundation Model), 월드 모델(World Model), 시뮬레이션(Simulation), 데이터 인프라(Data Infrastructure), 플릿 인텔리전스(Fleet Intelligence), 기업 시스템(Enterprise System)과 연결된 지능형 물리 에이전트(Intelligent Physical Agent)로 발전하는 구조를 연구하고 있습니다.
-
----
-
-## Hills Robotics
-
-**Hills Robotics**는 대한민국 판교 기술 생태계를 기반으로 활동하는 로보틱스 기술 기업입니다.
-
-회사는 실내 자율주행 모바일 로봇(Autonomous Indoor Mobile Robot)을 기반으로 성장했으며, 자율주행(Autonomous Navigation), 지능형 이동 로봇(Intelligent Mobile Robot), 로봇 관리 시스템(Robot Management System), 다중 로봇 운영(Multi-Robot Operation) 기술을 개발해 왔습니다.
-
-현재 Hills Robotics의 기술 로드맵은 기존 실내 AMR의 범위를 크게 넘어가고 있습니다.
-
-우리는 실외 및 복잡한 실제 환경에서 운용할 수 있는 **고성능 자율주행 로봇 플랫폼(High-Performance Autonomous Robotic Platform)**을 개발하고 있습니다. 이러한 시스템에서는 인지(Perception), 위치추정(Localization), 경로계획(Planning), 제어(Control), 다중 센서 융합(Multi-Sensor Fusion), 실시간 AI 추론(Real-Time AI Inference), 안전(Safety), 플릿 인텔리전스(Fleet Intelligence)가 하나의 통합 시스템으로 동작해야 합니다.
-
-Hills Robotics는 소규모 엔지니어링 조직을 가진 스타트업입니다. 단순한 제조 규모의 경쟁보다는 로보틱스, 인공지능, 데이터 인프라와 실제 비즈니스 운영을 연결하는 고도화된 Physical AI 아키텍처 구축을 중요한 전략으로 추진하고 있습니다.
-
-회사 홈페이지:
-
-https://hillslogis.com/
-
----
-
-## Physical AI Spider Grid (PASG)
-
-![Physical AI Spider Grid](assets/Spider_Grid.png)
-
-**Physical AI Spider Grid(PASG)**는 자율주행 로봇, Edge AI, On-Premise AI, Cloud AI, 모빌리티 플랫폼과 기업 인텔리전스(Enterprise Intelligence)를 하나의 Physical AI 생태계로 연결하기 위한 우리의 아키텍처 비전입니다.
-
-Edge AI에서는 로봇에 직접 탑재된 컴퓨팅 시스템을 기반으로 인지, 센서 융합, 위치추정, 매핑, 경로계획, 제어, 안전 및 실시간 AI 추론을 수행합니다.
-
-On-Premise AI는 여러 로봇과 운영 환경을 연결하는 집단 지능(Collective Intelligence)을 담당합니다. 고성능 GPU 컴퓨팅, 데이터 레이크(Data Lake), 디지털 트윈(Digital Twin), 시뮬레이션, 학습(Training), 플릿 오케스트레이션(Fleet Orchestration), RMS 및 기업 시스템 연동 기능을 우리가 **Intelligence Cabinet**이라고 부르는 구조에 통합할 수 있습니다.
-
-Cloud AI는 이를 파운데이션 모델(Foundation Model), 글로벌 학습(Global Learning), 도메인 간 지식(Cross-Domain Knowledge), 대규모 모델 개발 및 분산 지능(Distributed Intelligence)의 영역으로 확장합니다.
-
-우리의 목표는 단순히 새로운 이동 로봇을 만드는 것이 아닙니다.
-
-우리는 실제 물리 시스템이 요구하는 결정론적 제어(Deterministic Control), 신뢰성(Reliability), 안전(Safety), 지연시간(Latency) 및 운영 제약을 충족하면서 **Edge AI와 On-Premise AI를 현대 인공지능 기술의 실용적 최전선까지 발전시키는 것**을 목표로 합니다.
-
-또한 Physical AI는 실제 비즈니스 문제와 연결될 때 더 큰 가치를 만들 수 있습니다. PASG는 자율 시스템을 운영 워크플로(Operational Workflow), 기업 시스템, 데이터 인프라, 플릿 관리, 시뮬레이션, 최적화 및 비즈니스 의사결정 과정과 연결하도록 설계되고 있습니다.
-
-궁극적으로 AI가 물리 세계를 단순히 분석하는 것을 넘어 **인지하고(Perceive), 이해하고(Understand), 판단하고(Decide), 협업하고(Coordinate), 행동하고(Act), 학습하며(Learn), 지속적으로 개선하는(Continuously Improve)** 구조를 만드는 것이 목표입니다.
-
----
-
-## 기존 모바일 로봇을 넘어
-
-현재 Hills Robotics가 개발하고 있는 로봇 시스템은 일반적인 이동형 로봇만으로 이해해서는 안 됩니다.
-
-우리의 개발 방향에는 실제 환경의 고난도 임무를 수행하기 위한 **고성능 실외 자율주행 로봇 플랫폼(High-Performance Outdoor Autonomous Robotic Platform)**이 포함되어 있습니다.
-
-이러한 시스템은 고성능 온보드 컴퓨팅(Onboard Computing), 다중 센서(Multi-Modal Sensing), 자율주행, 실시간 인지, 위치추정, 경로계획, 안전 시스템 및 Edge AI를 통합합니다. 인프라 계층에서는 Intelligence Cabinet을 통해 On-Premise AI, GPU 컴퓨팅, 플릿 인텔리전스, 데이터 관리, 디지털 트윈, 시뮬레이션, 학습 및 운영 오케스트레이션과 연결될 수 있습니다.
-
-전체 구조는 다음과 같은 분산 지능(Distributed Intelligence) 아키텍처로 발전합니다.
-
-**Physical Robot → Edge AI → Physical AI Spider Grid → Intelligence Cabinet / On-Premise AI → Cloud AI → Enterprise & Business Systems**
-
-현재 Hills Robotics 공식 홈페이지에는 이러한 차세대 실외 자율주행 플랫폼 및 일부 관련 기술이 아직 공개되어 있지 않습니다.
-
-관련 시스템에 대한 자세한 내용은 별도로 문의해 주시기 바랍니다.
-
----
-
-## 글로벌 협업
-
-Hills Robotics는 현재 한국뿐만 아니라 여러 글로벌 프로젝트를 진행하고 있습니다.
-
-특히 **글로벌 판매망(Global Sales Network), 유통 채널(Distribution Channel), 시스템 통합(System Integration), 제조 생태계(Manufacturing Ecosystem), AI 인프라, 로보틱스 기술, 연구 역량 또는 전략적 투자 역량**을 통해 상호 보완할 수 있는 글로벌 파트너와의 협력을 적극적으로 모색하고 있습니다.
-
-현재도 여러 기술 및 비즈니스 협력이 진행되고 있습니다. 다만 일부 파트너, 프로젝트, 시스템 아키텍처 및 상업 프로그램은 기밀유지 및 비즈니스 계약에 따라 공개할 수 없습니다.
-
-Physical AI 생태계는 한 회사만으로 구축할 수 없다고 생각합니다.
-
-로봇 기업, AI 연구자, 반도체 및 컴퓨팅 기업, 센서 제조사, 소프트웨어 개발자, 대학, 시스템 통합 기업, 산업 고객, 투자자 및 글로벌 유통 파트너가 연결되는 국제적인 네트워크가 필요합니다.
-
-우리는 이제 본격적으로 **Physical AI의 새로운 영역을 개척하기 시작했으며**, 이 생태계를 함께 만들어 갈 세계 각국의 기업과 전문가들의 연결을 환영합니다.
-
----
-
-## 연구·기여·후원
-
-Statera Working Group의 저장소들은 Physical AI에 관한 기술적 논의를 확장하고 지식을 축적하는 것을 목적으로 합니다.
-
-관련 분야의 연구자, 엔지니어, 개발자, 기업, 대학 및 독립 기여자의 참여와 교류를 환영합니다.
-
-Physical AI 및 자율주행 로보틱스 공동개발, 연구 협력, 글로벌 사업 협력, 기술 및 플랫폼 통합, GitHub 기술자료 기여 또는 본 GitHub 지식 프로젝트에 대한 후원 및 Donation에 관심이 있다면 연락해 주시기 바랍니다.
-
----
-
-## Contact
-
-**Richard Minsoo Go**  
-Head of AI, Hills Robotics  
-Statera Working Group
-
-**개인 / 연구 연락처:**  
-gominsoo888@gmail.com
-
-**Hills Robotics / 비즈니스 연락처:**  
-minsoo.go@hillslogis.com
-
-**Hills Robotics:**  
-https://hillslogis.com/
-
-현재 회사 홈페이지에 공개되지 않은 **차세대 실외 자율주행 로봇 플랫폼, Physical AI Spider Grid, Intelligence Cabinet, Edge AI 및 On-Premise AI 아키텍처**와 관련한 문의는 별도로 연락해 주시기 바랍니다.
-
----
-
-**Physical AI Spider Grid (PASG)**  
+**Physical AI Spider Grid (PAI-SG)**  
 *Connecting Physical Intelligence — From Edge to Collective Intelligence — For a Smarter Real World*
 
 **Many Robots · One Intelligence · A Smarter Tomorrow**
